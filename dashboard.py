@@ -1357,19 +1357,21 @@ if st.session_state.active_page == "Home":
                 key="home_uploader"
             )
             if home_uploads:
+                saved_names = []
                 for f in home_uploads:
                     (RESUME_FOLDER / f.name).write_bytes(f.getbuffer())
-                callout_box(f"Uploaded {len(home_uploads)} resume(s)! Click 'Run Screening Now' to analyze.", kind="success")
+                    saved_names.append(f.name)
+                st.session_state["resume_flash_msg"] = (
+                    f"Uploaded {len(saved_names)} resume(s): {', '.join(saved_names)}. "
+                    "Click 'Run Screening Now' below to analyze!"
+                )
+                st.session_state["resume_toast_msg"] = f"Saved {len(saved_names)} resume(s)! Ready to screen."
+                st.session_state.active_page = "Screening"
+                st.rerun()
 
-            cta1, cta2 = st.columns([1.15, 1])
-            with cta1:
-                if st.button("🚀  Run Screening Now", key="home_run_btn", type="primary", use_container_width=True):
-                    st.session_state.active_page = "Screening"
-                    st.rerun()
-            with cta2:
-                if st.button("View Leaderboard", key="home_lb_btn", type="secondary", use_container_width=True):
-                    st.session_state.active_page = "Overview"
-                    st.rerun()
+            if st.button("View Leaderboard", key="home_lb_btn", type="primary", use_container_width=True):
+                st.session_state.active_page = "Overview"
+                st.rerun()
 
             st.markdown(
                 '<div class="privacy-note">🔒 Your resumes stay local on your machine and are never shared with third parties.</div>',
