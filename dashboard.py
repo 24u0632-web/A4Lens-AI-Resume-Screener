@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
 import subprocess
+import sys
+import os
 import re
 import html
 import hashlib
@@ -1186,16 +1188,34 @@ def export_to_excel(df):
 
 
 def start_screening_background():
+    """
+    Cross-platform background launcher:
+    - On Windows (local VS Code): executes run_screening.bat
+    - On Linux / Streamlit Community Cloud: runs python/batch_screening.py directly
+    """
     log_handle = open(LOG_FILE, "w", encoding="utf-8")
-    if BATCH_FILE.exists():
-        proc = subprocess.Popen([str(BATCH_FILE)], cwd=str(BASE_DIR), stdout=log_handle, stderr=subprocess.STDOUT, shell=True)
+    if os.name == "nt" and BATCH_FILE.exists():
+        proc = subprocess.Popen(
+            [str(BATCH_FILE)],
+            cwd=str(BASE_DIR),
+            stdout=log_handle,
+            stderr=subprocess.STDOUT,
+            shell=True
+        )
         return proc, log_handle, None
-    py_scripts = [p for p in BASE_DIR.glob("*.py") if p.name != Path(__file__).name]
-    if py_scripts:
-        proc = subprocess.Popen(["python", str(py_scripts[0])], cwd=str(BASE_DIR), stdout=log_handle, stderr=subprocess.STDOUT)
+
+    batch_script = BASE_DIR / "python" / "batch_screening.py"
+    if batch_script.exists():
+        proc = subprocess.Popen(
+            [sys.executable, str(batch_script)],
+            cwd=str(BASE_DIR),
+            stdout=log_handle,
+            stderr=subprocess.STDOUT
+        )
         return proc, log_handle, None
+
     log_handle.close()
-    return None, None, "No screening engine script (run_screening.bat or screening .py) found in project root."
+    return None, None, "Could not find python/batch_screening.py."
 
 
 def get_screening_status():
