@@ -1,0 +1,17 @@
+JOB TITLE: Python Developer
+
+REQUIRED SKILLS:
+Python, SQL, Flask, REST APIs, Git, Database Management.
+
+EDUCATION:
+Bachelor's degree in Computer Science or a related field.
+
+EXPERIENCE:
+0–2 years of experience.
+
+JOB RESPONSIBILITIES:
+1. Develop applications using Python.
+2. Work with SQL databases.
+3. Build and maintain REST APIs.
+4. Develop backend applications using Flask.
+5. Debug and maintain software applications.

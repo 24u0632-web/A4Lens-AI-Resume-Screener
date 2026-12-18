@@ -1,0 +1,11 @@
+﻿.venv/
+.venv.zip
+venv/
+__pycache__/
+*.pyc
+.env
+resumes/*
+!resumes/.gitkeep
+word_conversion_temp/
+_already_screened_temp/
+output/screening_background.log

@@ -1,0 +1,14 @@
+Name,Email,Phone,Matched Skills,Missing Skills,Skill Match Score
+AYUSH SHARMA,ayush@example.com,9876543210,"Python, SQL, Flask, REST APIs, Git, Database Management",,100.0
+ARJUN MEHTA,arjun.mehta.sample@example.com,9000000001,"Python, SQL, Flask, REST APIs, Git, Database Management",,100.0
+RAHUL VERMA,rahul.verma.sample@example.com,9123456780,"Python, SQL, Flask, REST APIs, Git, Database Management",,100.0
+ROHAN KULKARNI,rohan.k@example.com,+91 98765 43210,"Python, SQL, REST APIs, Git, Database Management",Flask,83.33
+RAHUL SHARMA,rahul.sharma@example.com,+91 98765 43210,"Python, SQL, REST APIs, Git, Database Management",Flask,83.33
+NEHA KULKARNI,neha.kulkarni.sample@example.com,9000000002,"Python, SQL, Git","Flask, REST APIs, Database Management",50.0
+ROHAN DESAI,rohan.desai.sample@example.com,9000000003,"Python, Flask, Database Management","SQL, REST APIs, Git",50.0
+KARTHIK RAO,karthik.iot@example.com,+91 94480 11223,"Python, Git","SQL, Flask, REST APIs, Database Management",33.33
+VIKRAM NAIR,vikram.devops@example.com,+91 99001 22334,"Python, Git","SQL, Flask, REST APIs, Database Management",33.33
+VIKRAM SHAH,vikram.shah.sample@example.com,9000000005,Database Management,"Python, SQL, Flask, REST APIs, Git",16.67
+SNEHA IYER,sneha.sec@example.com,+91 98401 33445,Python,"SQL, Flask, REST APIs, Git, Database Management",16.67
+PRIYA SHARMA,priya@example.com,9876543211,,"Python, SQL, Flask, REST APIs, Git, Database Management",0.0
+PRIYA NAIR,priya.nair.sample@example.com,9000000004,,"Python, SQL, Flask, REST APIs, Git, Database Management",0.0

@@ -1,0 +1,11 @@
+
+AI RESUME SCREENING REPORT
+=========================
+
+Total Candidates Screened: 1
+
+Strong Matches (70%+): 0
+Moderate Matches (40-69%): 0
+Low Matches (Below 40%): 1
+
+Screening completed successfully.

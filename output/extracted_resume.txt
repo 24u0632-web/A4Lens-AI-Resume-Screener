@@ -1,0 +1,30 @@
+AYUSH SHARMA
+Python Developer
+Email: ayush@example.com
+Phone: 9876543210
+Professional Summary
+Entry-level Python Developer with knowledge of Python
+programming, SQL, Flask and web development. Interested in
+building software applications and automation solutions.
+Technical Skills
+•  Python
+•  SQL
+•  Flask
+•  HTML and CSS
+•  REST APIs
+•  Git
+Projects
+Student Management System
+•  Developed a student management application using Python
+and SQLite.
+•  Implemented student registration and record management.
+
+Expense Tracker
+•  Created an expense tracking application using Python.
+•  Used SQLite to store transaction records.
+Education
+Bachelor of Engineering in Computer Science
+2026 – 2027
+Experience
+Freshe
+
