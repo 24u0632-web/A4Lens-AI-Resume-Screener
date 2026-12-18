@@ -295,6 +295,23 @@ div[data-testid="stVerticalBlock"]:has(span.sticky-nav-anchor) .stButton > butto
     border-color: #D1D5DB !important;
 }
 
+/* Compact row delete button inside Leaderboard */
+.lb-row-del div[data-testid="stButton"] > button {
+    background: #FEE2E2 !important;
+    color: #991B1B !important;
+    border: 1px solid #FECACA !important;
+    border-radius: 8px !important;
+    min-height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+}
+.lb-row-del div[data-testid="stButton"] > button:hover {
+    background: #DC2626 !important;
+    color: #FFFFFF !important;
+    border-color: #DC2626 !important;
+}
+
 /* ---------------- Full Hero Background Container ---------------- */
 div[data-testid="stVerticalBlock"]:has(span.hero-bg-anchor) {
     background-image:
@@ -931,9 +948,22 @@ def render_screening_animation(status_text="Scanning & Grading Resumes..."):
 
 
 def render_leaderboard_table(df):
-    rows_html = []
-    for _, r in df.iterrows():
+    # Table Header
+    h = st.columns([0.55, 1.55, 1.15, 1.15, 1.35, 1.8, 1.6, 0.55])
+    headers = ["Rank", "Candidate", "Phone", "Match Tier", "Fit Score", "Matched Skills", "Missing Skills", "Del"]
+    for col, label in zip(h, headers):
+        col.markdown(
+            f'<div style="font-size:11.5px; font-weight:800; text-transform:uppercase; '
+            f'letter-spacing:0.6px; color:#4A455E; padding:8px 4px;">{label}</div>',
+            unsafe_allow_html=True
+        )
+    st.markdown('<hr style="margin:2px 0 8px 0;">', unsafe_allow_html=True)
+
+    # Candidate Rows with Delete Icon
+    for idx, r in df.iterrows():
         rank = int(r["Rank"])
+        cand_name = str(r["Name"])
+        cand_phone = str(r["Phone"])
         rank_cls = "rank-badge rank-top" if rank <= 3 else "rank-badge"
         score = float(r["Skill Match Score"])
         bar_color = "#6D28D9" if score >= STRONG_THRESHOLD else ("#F59E0B" if score >= MODERATE_THRESHOLD else "#EF4444")
@@ -942,37 +972,40 @@ def render_leaderboard_table(df):
         missing_list = split_skill_values(r["Missing Skills"])
 
         matched_html = (
-            skill_pills(matched_list[:4])
-            + (f'<span class="skill-pill">+{len(matched_list)-4} more</span>' if len(matched_list) > 4 else "")
+            skill_pills(matched_list[:3])
+            + (f'<span class="skill-pill">+{len(matched_list)-3}</span>' if len(matched_list) > 3 else "")
             if matched_list else '<span style="color:#94A3B8;">None</span>'
         )
         missing_html = (
-            skill_pills(missing_list[:3], missing=True)
-            + (f'<span class="missing-pill">+{len(missing_list)-3} more</span>' if len(missing_list) > 3 else "")
+            skill_pills(missing_list[:2], missing=True)
+            + (f'<span class="missing-pill">+{len(missing_list)-2}</span>' if len(missing_list) > 2 else "")
             if missing_list else '<span style="color:#065F46; font-weight:700;">All Matched</span>'
         )
 
-        rows_html.append(
-            f'<tr>'
-            f'<td><span class="{rank_cls}">{rank}</span></td>'
-            f'<td style="font-weight:700;">{html.escape(str(r["Name"]))}</td>'
-            f'<td style="color:#4A455E;">{html.escape(str(r["Phone"]))}</td>'
-            f'<td>{category_badge(str(r["Category"]))}</td>'
-            f'<td><div class="score-bar-wrap"><div class="score-bar-bg">'
-            f'<div class="score-bar-fill" style="width:{score}%; background:{bar_color};"></div>'
-            f'</div><span style="font-weight:800; color:#181424; min-width:48px;">{score:.1f}%</span></div></td>'
-            f'<td>{matched_html}</td>'
-            f'<td>{missing_html}</td>'
-            f'</tr>'
+        c = st.columns([0.55, 1.55, 1.15, 1.15, 1.35, 1.8, 1.6, 0.55], vertical_alignment="center")
+        c[0].markdown(f'<span class="{rank_cls}">{rank}</span>', unsafe_allow_html=True)
+        c[1].markdown(f'<span style="font-weight:700; color:#181424;">{html.escape(cand_name)}</span>', unsafe_allow_html=True)
+        c[2].markdown(f'<span style="color:#4A455E; font-size:13px;">{html.escape(cand_phone)}</span>', unsafe_allow_html=True)
+        c[3].markdown(category_badge(str(r["Category"])), unsafe_allow_html=True)
+        c[4].markdown(
+            f'<div class="score-bar-wrap" style="min-width:100px;">'
+            f'<div class="score-bar-bg"><div class="score-bar-fill" style="width:{score}%; background:{bar_color};"></div></div>'
+            f'<span style="font-weight:800; color:#181424; font-size:13px;">{score:.1f}%</span></div>',
+            unsafe_allow_html=True
         )
+        c[5].markdown(matched_html, unsafe_allow_html=True)
+        c[6].markdown(missing_html, unsafe_allow_html=True)
+        with c[7]:
+            st.markdown('<div class="lb-row-del">', unsafe_allow_html=True)
+            if st.button("🗑️", key=f"del_cand_{rank}_{idx}_{cand_name}", help=f"Remove {cand_name}"):
+                removed_files = delete_candidate_from_leaderboard(cand_name, cand_phone)
+                st.session_state["lb_toast_msg"] = f"Removed {cand_name}" + (
+                    f" ({', '.join(removed_files)})" if removed_files else ""
+                )
+                st.rerun()
+            st.markdown('</div>', unsafe_allow_html=True)
 
-    table_html = (
-        '<div class="rq-table-wrap"><table class="rq-table"><thead><tr>'
-        '<th>Rank</th><th>Candidate</th><th>Phone</th><th>Match Tier</th>'
-        '<th>Fit Score</th><th>Matched Skills</th><th>Missing Skills</th>'
-        f'</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>'
-    )
-    st.markdown(table_html, unsafe_allow_html=True)
+        st.markdown('<hr style="margin:6px 0; border-color:#F1EEF9;">', unsafe_allow_html=True)
 
 
 # ============================================================
@@ -1099,6 +1132,55 @@ def load_results():
         return data, None
     except Exception as e:
         return None, str(e)
+
+
+def delete_candidate_from_leaderboard(cand_name: str, cand_phone: str = ""):
+    """Deletes a candidate row from screening_results.csv, removes matching resume file(s), and updates manifest."""
+    removed_files = []
+
+    # 1. Remove row from CSV
+    if CSV_FILE.exists():
+        cur_df = pd.read_csv(CSV_FILE)
+        cur_df.columns = cur_df.columns.astype(str).str.strip()
+
+        if "Phone" in cur_df.columns and str(cand_phone).strip() not in {"", "nan", "None"}:
+            mask = ~(
+                (cur_df["Name"].astype(str).str.strip() == str(cand_name).strip())
+                & (cur_df["Phone"].astype(str).str.strip() == str(cand_phone).strip())
+            )
+        else:
+            mask = cur_df["Name"].astype(str).str.strip() != str(cand_name).strip()
+
+        cur_df = cur_df[mask].reset_index(drop=True)
+        cur_df.to_csv(CSV_FILE, index=False)
+
+    # 2. Remove matching resume file from resumes/
+    stop_words = {"resume", "cv", "sample", "final", "updated", "new", "pdf", "docx", "doc", "txt"}
+
+    def clean_tokens(text):
+        parts = re.split(r"[^a-z0-9]+", str(text).lower())
+        return {p for p in parts if p and p not in stop_words and len(p) > 1}
+
+    name_tokens = clean_tokens(cand_name)
+    for fp in list(RESUME_FOLDER.glob("*")):
+        if not fp.is_file():
+            continue
+        f_tokens = clean_tokens(fp.stem)
+        if name_tokens and f_tokens and (
+            name_tokens.issubset(f_tokens)
+            or f_tokens.issubset(name_tokens)
+            or len(name_tokens.intersection(f_tokens)) >= 2
+        ):
+            fp.unlink()
+            removed_files.append(fp.name)
+
+    # 3. Update screened_manifest.json
+    if removed_files:
+        manifest = load_manifest()
+        remaining = [f for f in manifest.get("files", []) if f not in set(removed_files)]
+        save_manifest(manifest.get("jd_hash", ""), remaining)
+
+    return removed_files
 
 
 def split_skill_values(value):
@@ -1569,7 +1651,7 @@ if st.session_state.active_page == "Home":
         '<details class="faq-item"><summary>Will screening stop if I switch to Leaderboard or another page?</summary>'
         '<p>No. Screening runs in a non-blocking background process via <code>subprocess.Popen</code>, and a global auto-watcher triggers a pop-up alert the moment it finishes—no matter which page you are browsing.</p></details>'
         '<details class="faq-item"><summary>How do I remove old resumes or reset the leaderboard?</summary>'
-        '<p>Open <strong>Run Screening</strong>, expand <strong>Manage / Remove Stored Resumes</strong>, and use <strong>Remove Selected</strong> or <strong>Remove All</strong> (with the option to also clear the old CSV report and manifest).</p></details>',
+        '<p>Click the <strong>🗑️</strong> delete icon directly beside any candidate row on the <strong>Leaderboard</strong>, or open <strong>Run Screening</strong> → <strong>Manage / Remove Stored Resumes</strong> to delete multiple files at once.</p></details>',
         unsafe_allow_html=True
     )
 
@@ -1577,7 +1659,7 @@ if st.session_state.active_page == "Home":
     st.markdown(
         '<div class="rq-footer">'
         '<div><strong style="color:#181424;">✨ A4Lens</strong> — AI Resume Intelligence Dashboard</div>'
-        '<div>Built with Python &amp; Streamlit • Local-First Privacy</div>'
+        '<div>Built with Python &amp; Streamlit • Team A4 (Amod, Ankush, Akash, Amey)</div>'
         '</div>',
         unsafe_allow_html=True
     )
@@ -1593,6 +1675,10 @@ elif st.session_state.active_page == "Overview":
         "Candidate Leaderboard",
         "Track candidate match scores, filter by match tier, and explore matched vs. missing technical skills."
     )
+
+    lb_toast = st.session_state.pop("lb_toast_msg", None)
+    if lb_toast:
+        st.toast(lb_toast, icon="🗑️")
 
     if screening_state == "running":
         render_screening_animation("Background Screening Active...")
@@ -1740,12 +1826,10 @@ elif st.session_state.active_page == "Screening":
                                 cur_df.columns = cur_df.columns.astype(str).str.strip()
                                 before_len = len(cur_df)
 
-                                # 1. Exact match if backend saves a "Filename" column
                                 if "Filename" in cur_df.columns:
                                     del_set = {f.lower() for f in deleted_names}
                                     cur_df = cur_df[~cur_df["Filename"].astype(str).str.lower().isin(del_set)]
                                 else:
-                                    # 2. Smart token match (ignores words like resume/cv/sample)
                                     stop_words = {"resume", "cv", "sample", "final", "updated", "new", "pdf", "docx", "doc", "txt"}
 
                                     def clean_tokens(text):
@@ -1988,7 +2072,7 @@ elif st.session_state.active_page == "Reports":
             st.download_button(
                 label="📊  Download Styled Excel Report (.xlsx)",
                 data=export_to_excel(df),
-                file_name="AI_Resume_Screening_Report.xlsx",
+                file_name="A4Lens_Resume_Screening_Report.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 use_container_width=True
             )
