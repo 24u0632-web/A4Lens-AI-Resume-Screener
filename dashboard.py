@@ -19,7 +19,7 @@ from urllib.parse import quote_plus
 # ============================================================
 
 st.set_page_config(
-    page_title="ResumeIQ — AI Resume Checker & Intelligence",
+    page_title="GapLens — AI Resume Checker & Intelligence",
     page_icon="✨",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -1255,7 +1255,7 @@ with st.container():
     nav_cols = st.columns([2.1, 0.85, 1.2, 1.35, 1.05, 0.8, 0.95, 1.25])
     with nav_cols[0]:
         st.markdown(
-            '<div class="nav-brand"><div class="nav-logo">✨</div><div class="nav-name">ResumeIQ</div></div>',
+            '<div class="nav-brand"><div class="nav-logo">✨</div><div class="nav-name">GapLens</div></div>',
             unsafe_allow_html=True
         )
 
@@ -1406,7 +1406,7 @@ if st.session_state.active_page == "Home":
         st.markdown(
             '<div style="padding-top:8px;">'
             '<h2 style="font-size:32px; font-weight:800; margin-bottom:14px; color:#181424;">'
-            'ResumeIQ forms its ATS score with a two-tier system</h2>'
+            'GapLens forms its ATS score with a two-tier system</h2>'
             '<div class="tier-num">1</div>'
             '<div class="tier-title">Automated Skill &amp; Keyword Parsing</div>'
             '<div class="tier-text">Extracts candidate names, phone numbers, and technical skills from PDF, DOCX, and TXT resumes—comparing every item directly against your target job description.</div>'
@@ -1463,7 +1463,7 @@ if st.session_state.active_page == "Home":
             '<h2 style="font-size:32px; font-weight:800; margin-bottom:12px; color:#181424;">Get an ATS understanding check</h2>'
             '<div class="tier-text">'
             'Modern applicant tracking systems filter resumes by readable structure and exact skill relevance. '
-            'ResumeIQ mirrors that workflow locally so you can inspect every matched keyword, missing requirement, '
+            'GapLens mirrors that workflow locally so you can inspect every matched keyword, missing requirement, '
             'and fit score before applying or shortlisting.'
             '</div>'
             '<div class="check-row"><span>Format Support</span><span class="check-ok">PDF • DOCX • DOC • TXT</span></div>'
@@ -1518,7 +1518,7 @@ if st.session_state.active_page == "Home":
     st.markdown('<div class="scroll-section">', unsafe_allow_html=True)
     st.markdown(
         '<h2 style="text-align:center; font-size:32px; font-weight:800; color:#181424; margin-bottom:6px;">'
-        'Inside the ResumeIQ Intelligence Pipeline</h2>'
+        'Inside the GapLens Intelligence Pipeline</h2>'
         '<p style="text-align:center; color:#4A455E; font-size:15px; margin-bottom:14px;">'
         'Three streamlined stages turn unstructured resumes into hire-ready rankings and career paths.</p>',
         unsafe_allow_html=True
@@ -1562,10 +1562,10 @@ if st.session_state.active_page == "Home":
     # ---- SECTION 8: FAQ ACCORDION ----
     st.markdown('<h2 style="font-size:28px; font-weight:800; color:#181424; margin:26px 0 14px 0;">Frequently Asked Questions</h2>', unsafe_allow_html=True)
     st.markdown(
-        '<details class="faq-item"><summary>What file formats does ResumeIQ support?</summary>'
+        '<details class="faq-item"><summary>What file formats does GapLens support?</summary>'
         '<p>You can upload single or multiple resumes in <strong>PDF, DOCX, DOC, and TXT</strong> formats directly from the Home page or the Run Screening page.</p></details>'
         '<details class="faq-item"><summary>Will it re-screen old resumes when I upload a new one?</summary>'
-        '<p>No. As long as the Job Description hasn’t changed, ResumeIQ skips previously screened files using <code>output/screened_manifest.json</code>, scans only the new upload(s), merges the results, and automatically re-ranks the Leaderboard.</p></details>'
+        '<p>No. As long as the Job Description hasn’t changed, GapLens skips previously screened files using <code>output/screened_manifest.json</code>, scans only the new upload(s), merges the results, and automatically re-ranks the Leaderboard.</p></details>'
         '<details class="faq-item"><summary>Will screening stop if I switch to Leaderboard or another page?</summary>'
         '<p>No. Screening runs in a non-blocking background process via <code>subprocess.Popen</code>, and a global auto-watcher triggers a pop-up alert the moment it finishes—no matter which page you are browsing.</p></details>'
         '<details class="faq-item"><summary>How do I remove old resumes or reset the leaderboard?</summary>'
@@ -1576,7 +1576,7 @@ if st.session_state.active_page == "Home":
     # ---- FOOTER ----
     st.markdown(
         '<div class="rq-footer">'
-        '<div><strong style="color:#181424;">✨ ResumeIQ</strong> — AI Resume Intelligence Dashboard</div>'
+        '<div><strong style="color:#181424;">✨ GapLens</strong> — AI Resume Intelligence Dashboard</div>'
         '<div>Built with Python &amp; Streamlit • Local-First Privacy</div>'
         '</div>',
         unsafe_allow_html=True
