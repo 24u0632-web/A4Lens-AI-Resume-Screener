@@ -836,6 +836,72 @@ hr { border-color: var(--border) !important; }
 .scanner-screen { margin-top: 14px; background: #140D2A; border-radius: 12px; padding: 12px 14px; text-align: center; }
 .scanner-status { font-size: 13px; font-weight: 700; color: #FFFFFF; }
 .scanner-sub { font-size: 11.5px; color: #C4B5FD; margin-top: 4px; }
+
+/* ---------------- Mobile Responsive Fix ---------------- */
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 4rem !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+
+    div[data-testid="stVerticalBlock"]:has(span.hero-bg-anchor) {
+        padding: 20px 16px !important;
+        border-radius: 18px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .hero-title {
+        font-size: 30px !important;
+        line-height: 1.18 !important;
+        letter-spacing: -0.6px !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+    }
+
+    .hero-sub {
+        font-size: 14.5px !important;
+        line-height: 1.5 !important;
+    }
+
+    .hero-kicker {
+        font-size: 10px !important;
+        letter-spacing: 0.8px !important;
+        padding: 4px 10px !important;
+    }
+
+    div[data-testid="stVerticalBlock"]:has(span.sticky-nav-anchor) {
+        top: 3.2rem !important;
+        padding: 8px 10px !important;
+        border-radius: 12px !important;
+    }
+
+    .feature-band {
+        padding: 26px 16px !important;
+        border-radius: 18px !important;
+    }
+    .feature-band-title {
+        font-size: 22px !important;
+    }
+    .review-band {
+        padding: 24px 16px !important;
+    }
+    .rq-header {
+        padding: 16px 16px !important;
+    }
+    .rq-title {
+        font-size: 22px !important;
+    }
+    .preview-card {
+        margin-left: 0 !important;
+        padding: 18px 16px !important;
+    }
+    .scanner-box {
+        width: 100% !important;
+        max-width: 300px !important;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 
